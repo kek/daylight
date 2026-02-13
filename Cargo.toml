@@ -1,0 +1,24 @@
+[package]
+name = "daylight"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+chrono = "0.4"
+dirs = "6"
+serde = { version = "1", features = ["derive"] }
+sunrise = "1"
+toml = "0.8"
+tray-icon = "0.19"
+windows-sys = { version = "0.60", features = [
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+] }
+winreg = "0.55"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
