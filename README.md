@@ -23,7 +23,7 @@ The binary is at `target\release\daylight.exe`. Copy it wherever you like.
 
 ### Run at startup (optional)
 
-Press `Win+R`, type `shell:startup`, and place a shortcut to `daylight.exe` in that folder.
+Right-click the tray icon and check **Start with Windows**. This adds a registry entry to `HKCU\...\Run` so daylight launches at login — no shortcuts or Task Scheduler needed.
 
 ## Configuration
 
@@ -82,6 +82,7 @@ Right-click the tray icon for the context menu:
 | **Mode: Light/Dark** | Shows current mode (read-only) |
 | **Switch to Dark/Light** | Manually toggle theme (sets manual override) |
 | **Automatic** | Checked when in auto mode; click to return to auto after a manual override |
+| **Start with Windows** | Toggle auto-start at login (writes to registry Run key) |
 | **Quit** | Exit daylight |
 
 Hover over the tray icon to see the next scheduled switch time.

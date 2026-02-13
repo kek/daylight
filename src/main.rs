@@ -1,6 +1,7 @@
 #![windows_subsystem = "windows"]
 
 mod app;
+mod autostart;
 mod config;
 mod scheduler;
 mod theme;
@@ -66,6 +67,10 @@ fn run() -> anyhow::Result<()> {
                 } else if event.id() == app.tray.auto_item.id() {
                     if let Err(e) = app.on_auto_toggle() {
                         eprintln!("Auto toggle error: {:#}", e);
+                    }
+                } else if event.id() == app.tray.autostart_item.id() {
+                    if let Err(e) = app.on_autostart_toggle() {
+                        eprintln!("Autostart toggle error: {:#}", e);
                     }
                 }
             }

@@ -7,13 +7,15 @@ pub struct Tray {
     _icon: TrayIcon,
     pub toggle_item: MenuItem,
     pub auto_item: CheckMenuItem,
+    pub autostart_item: CheckMenuItem,
     pub quit_item: MenuItem,
     pub mode_item: MenuItem,
 }
 
 impl Tray {
     pub fn new(theme: Theme, auto: bool, next_info: &str) -> Result<Self> {
-        let (toggle_item, auto_item, quit_item, mode_item, menu) = build_menu(theme, auto);
+        let (toggle_item, auto_item, autostart_item, quit_item, mode_item, menu) =
+            build_menu(theme, auto);
 
         let icon = icon_for_theme(theme);
         let tooltip = format!("daylight — {} mode | {}", theme.label(), next_info);
@@ -29,16 +31,19 @@ impl Tray {
             _icon: tray,
             toggle_item,
             auto_item,
+            autostart_item,
             quit_item,
             mode_item,
         })
     }
 
     pub fn update(&mut self, theme: Theme, auto: bool, next_info: &str) -> Result<()> {
-        let (toggle_item, auto_item, quit_item, mode_item, menu) = build_menu(theme, auto);
+        let (toggle_item, auto_item, autostart_item, quit_item, mode_item, menu) =
+            build_menu(theme, auto);
 
         self.toggle_item = toggle_item;
         self.auto_item = auto_item;
+        self.autostart_item = autostart_item;
         self.quit_item = quit_item;
         self.mode_item = mode_item;
 
@@ -64,7 +69,7 @@ impl Tray {
 fn build_menu(
     theme: Theme,
     auto: bool,
-) -> (MenuItem, CheckMenuItem, MenuItem, MenuItem, Menu) {
+) -> (MenuItem, CheckMenuItem, CheckMenuItem, MenuItem, MenuItem, Menu) {
     let mode_label = format!("Mode: {}", theme.label());
     let mode_item = MenuItem::new(&mode_label, false, None);
 
@@ -72,6 +77,9 @@ fn build_menu(
     let toggle_item = MenuItem::new(&toggle_label, true, None);
 
     let auto_item = CheckMenuItem::new("Automatic", true, auto, None);
+
+    let autostart_enabled = crate::autostart::is_enabled();
+    let autostart_item = CheckMenuItem::new("Start with Windows", true, autostart_enabled, None);
 
     let quit_item = MenuItem::new("Quit", true, None);
 
@@ -81,11 +89,12 @@ fn build_menu(
         &PredefinedMenuItem::separator(),
         &toggle_item,
         &auto_item,
+        &autostart_item,
         &PredefinedMenuItem::separator(),
         &quit_item,
     ]);
 
-    (toggle_item, auto_item, quit_item, mode_item, menu)
+    (toggle_item, auto_item, autostart_item, quit_item, mode_item, menu)
 }
 
 /// Generate a simple 16x16 RGBA icon.

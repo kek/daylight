@@ -110,6 +110,17 @@ impl App {
         Ok(())
     }
 
+    /// User clicked "Start with Windows" in the menu.
+    pub fn on_autostart_toggle(&mut self) -> Result<()> {
+        if crate::autostart::is_enabled() {
+            crate::autostart::disable()?;
+        } else {
+            crate::autostart::enable()?;
+        }
+        self.refresh_tray()?;
+        Ok(())
+    }
+
     /// User clicked "Automatic" in the menu.
     pub fn on_auto_toggle(&mut self) -> Result<()> {
         if self.override_state == OverrideState::Auto {
